@@ -228,7 +228,7 @@ if __name__ == '__main__':
     assert os.path.isfile(json_path), "No json configuration file found at {}".format(json_path)
     params = utils.Params(json_path)
 
-    device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
+    device = torch.device(os.environ.get("KD_DEVICE", "cuda:0" if torch.cuda.is_available() else "cpu"))
     print("device:", device)
     # Set the random seed for reproducible experiments
     random.seed(230)

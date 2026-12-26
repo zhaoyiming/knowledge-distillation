@@ -1,8 +1,9 @@
+import os
 import logging
 import torch
 import numpy as np
 
-device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
+device = torch.device(os.environ.get("KD_DEVICE", "cuda:0" if torch.cuda.is_available() else "cpu"))
 
 
 def evaluate(model, loss_fn, dataloader, metrics, params):

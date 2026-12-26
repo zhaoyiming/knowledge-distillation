@@ -12,7 +12,7 @@ import shutil
 import torch
 from io import BytesIO
 
-device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
+device = torch.device(os.environ.get("KD_DEVICE", "cuda:0" if torch.cuda.is_available() else "cpu"))
 
 
 class Params():

@@ -8,7 +8,7 @@
 
 ## 运行对比实验
 
-先检查 [main.py](main.py)。检测到 CUDA 时，脚本默认选择 `cuda:1`，单卡环境请先调整设备。CIFAR-10 数据位于 `./data`，各实验读取 [experiments/](experiments/) 相应目录中的 `params.json`。
+先检查 [main.py](main.py)。安装匹配的 PyTorch 和 torchvision 后执行 `python -m pip install -r requirements.txt`。默认使用可用的 `cuda:0` 或 CPU，设置 `KD_DEVICE` 可指定设备。CIFAR-10 数据位于 `./data`，各实验读取 [experiments/](experiments/) 相应目录中的 `params.json`。
 
 ```bash
 python3 main.py --model_dir experiments/base_densenet

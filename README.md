@@ -8,7 +8,7 @@ A DenseNet teacher and a CNN student on CIFAR-10. Compare FitNet feature transfe
 
 ## Run the comparison
 
-Review [main.py](main.py) before training. It selects `cuda:1` when CUDA is available. On a single GPU, adjust the device first. The loader uses `./data` for CIFAR-10. Each run reads its own `params.json` under [experiments/](experiments/).
+Review [main.py](main.py) before training. Install a matching PyTorch and torchvision pair and run `python -m pip install -r requirements.txt`. The default is `cuda:0` when available or CPU. Set `KD_DEVICE` to override it. The loader uses `./data` for CIFAR-10. Each run reads its own `params.json` under [experiments/](experiments/).
 
 ```bash
 python3 main.py --model_dir experiments/base_densenet
