@@ -1,27 +1,33 @@
-# knowledge-distillation
-### Introduction
+# Knowledge distillation · PyTorch
 
-A Pytorch implement of knowledge-distillation for fitnet and softmax-T.
+**English** · [简体中文](README_zh.md)
 
-Inspired by [knowledge-distillation-PyTorch](https://github.com/peterliht/knowledge-distillation-pytorch), however , presenting a more common and direct implement.
+A DenseNet teacher and a CNN student on CIFAR-10. Compare FitNet feature transfer with temperature-scaled soft targets in PyTorch.
 
-### Use
+[Teacher](model/DenseNet.py)　·　[Student and losses](model/CNN.py)　·　[Data](data.py)　·　[Evaluation](eval.py)
 
-If you use a offline dataset, please put the offline package in the `/data` folder.
+## Run the comparison
 
-You can modify the train config in the file  `/experiments/params.json` . 
+Review [main.py](main.py) before training. It selects `cuda:1` when CUDA is available. On a single GPU, adjust the device first. The loader uses `./data` for CIFAR-10. Each run reads its own `params.json` under [experiments/](experiments/).
 
-Train: `python3 main.py`
+```bash
+python3 main.py --model_dir experiments/base_densenet
+python3 main.py --model_dir experiments/base_cnn
+python3 main.py --model_dir experiments/cnn_distill
+```
 
-### Experiment
+Distillation expects `experiments/base_densenet/best.pth.tar`. The default [student configuration](experiments/cnn_distill/params.json) sets the temperature to 4.
 
-| TimeLine    | student net | student acc | teacher net | teacher acc | kd acc | loss function | epoch | Comments                         |
-| ----------- | ----------- | ----------- | ----------- | ----------- | ------ | ------------- | ----- | -------------------------------- |
-| 2021.3.8.11 | cnn         | 0.7511      | densenet    | 0.8194      | 0.7511 | fitnet        | 30    | init version                     |
-| 2021.3.8.13 | cnn         | 0.8412      | densenet    | 0.9273      | 0.8600 | fitnet        | 30    | common version, overfit densenet |
-| 2021.3.9.09 | cnn         | 0.8412      | densenet    | 0.9470      | 0.8667 | fitnet        | 30    | common densenet                  |
-| 2021.3.9.10 | cnn         | 0.8412      | densenet    | 0.9470      | 0.8831 | softmaxT      | 100   | softmaxT loss function           |
-| 2021.3.9.15 | cnn         | 0.8412      | densenet    | 0.9470      | 0.8805 | fitnet        | 100   | enlarge epoch number             |
-| 2021.3.9.17 | cnn         | 0.8650      | densenet    | 0.9470      | 0.8841 | fitnet        | 100   | improve cnn acc                  |
-| 2021.3.9.18 | cnn         | 0.8650      | densenet    | 0.9470      | 0.8754 | fitnet        | 100   | change T from 20 to 4            |
+## Recorded accuracies
 
+| Run | Student | Teacher | Distilled | Loss | Epochs | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2021.3.8.11 | 0.7511 | 0.8194 | 0.7511 | FitNet | 30 | Initial run |
+| 2021.3.8.13 | 0.8412 | 0.9273 | 0.8600 | FitNet | 30 | Overfitted teacher |
+| 2021.3.9.09 | 0.8412 | 0.9470 | 0.8667 | FitNet | 30 | DenseNet baseline |
+| 2021.3.9.10 | 0.8412 | 0.9470 | 0.8831 | Softmax-T | 100 | Soft targets |
+| 2021.3.9.15 | 0.8412 | 0.9470 | 0.8805 | FitNet | 100 | Longer training |
+| 2021.3.9.17 | 0.8650 | 0.9470 | **0.8841** | FitNet | 100 | Stronger student baseline |
+| 2021.3.9.18 | 0.8650 | 0.9470 | 0.8754 | FitNet | 100 | Temperature reduced from 20 to 4 |
+
+Inspired by [knowledge-distillation-pytorch](https://github.com/peterliht/knowledge-distillation-pytorch). [License](LICENSE)
